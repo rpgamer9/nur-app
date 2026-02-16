@@ -1,0 +1,97 @@
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { motion } from "framer-motion";
+import { useTranslation } from "../../hooks/useTranslation";
+import { SunIcon, MoonIcon } from "@heroicons/react/24/outline";
+import { useState, useEffect } from "react";
+import {
+  getThemePreference,
+  saveThemePreference,
+} from "../../utils/localStorage";
+
+export default function Navbar({ darkMode, setDarkMode }) {
+  const router = useRouter();
+  const { t, locale } = useTranslation();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const loadTheme = async () => {
+      const savedTheme = await getThemePreference();
+      setDarkMode(savedTheme === "dark");
+    };
+    loadTheme();
+  }, []);
+
+  const toggleDarkMode = async () => {
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+    await saveThemePreference(newMode ? "dark" : "light");
+  };
+
+  const changeLanguage = (lang) => {
+    router.push(router.pathname, router.pathname, { locale: lang });
+  };
+
+  if (!mounted) return null;
+
+  const navItems = [
+    { href: "/", label: t("nav.home") },
+    { href: "/quran", label: t("nav.quran") },
+    { href: "/prayer", label: t("nav.prayer") },
+    { href: "/tracker", label: t("nav.tracker") },
+  ];
+
+  return (
+    <nav className="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link href="/" className="flex items-center space-x-2">
+            <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
+              {t("app.name")}
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center space-x-8">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                <motion.span
+                  whileHover={{ scale: 1.05 }}
+                  className={`text-sm font-medium transition-colors ${
+                    router.pathname === item.href
+                      ? "text-primary-600 dark:text-primary-400"
+                      : "text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
+                  }`}
+                >
+                  {item.label}
+                </motion.span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={() => changeLanguage(locale === "en" ? "id" : "en")}
+              className="px-3 py-1 text-sm font-medium text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            >
+              {locale === "en" ? "ID" : "EN"}
+              {/* Jika locale = English, tampilkan ID (untuk switch ke Indonesia) */}
+              {/* Jika locale = Indonesia, tampilkan EN (untuk switch ke English) */}
+            </button>
+
+            <button
+              onClick={toggleDarkMode}
+              className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+            >
+              {darkMode ? (
+                <SunIcon className="w-5 h-5" />
+              ) : (
+                <MoonIcon className="w-5 h-5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}

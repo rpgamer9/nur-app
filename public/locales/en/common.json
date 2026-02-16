@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "Nur",
+    "tagline": "Minimalist & Smart Muslim Companion"
+  },
+  "nav": {
+    "home": "Home",
+    "quran": "Quran",
+    "prayer": "Prayer Times",
+    "tracker": "Tracker"
+  },
+  "home": {
+    "startReading": "Start Reading",
+    "features": "Key Features"
+  },
+  "prayer": {
+    "title": "Prayer Times",
+    "description": "Prayer schedules with countdown and visual notifications",
+    "fajr": "Fajr",
+    "sunrise": "Sunrise",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha",
+    "imsak": "Imsak",
+    "nextPrayer": "Next Prayer",
+    "timeUntil": "Time until",
+    "prayerCompleted": "Prayer completed"
+  },
+  "quran": {
+    "title": "Smart Quran",
+    "description": "Read Quran with AI assistant to help understand verses",
+    "aiDescription": "Read Quran with AI assistant to help understand verses",
+    "search": "Search for verses...",
+    "askAI": "Ask AI about this verse",
+    "aiExplanation": "AI Insight",
+    "loading": "Loading...",
+    "surah": "Surah",
+    "ayah": "Ayah",
+    "noResults": "No surah found"
+  },
+  "tracker": {
+    "title": "Ramadan Tracker",
+    "description": "Track your daily worship with streak tracker",
+    "prayers": "Daily Prayers",
+    "fajr": "Fajr",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha",
+    "tarawih": "Tarawih Prayer",
+    "tadarus": "Quran Reading",
+    "charity": "Charity",
+    "save": "Save Progress",
+    "streak": "Day Streak",
+    "completed": "Completed"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "language": "Language",
+    "back": "Back",
+    "noResults": "No results found"
+  }
+}

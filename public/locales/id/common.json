@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "Nur",
+    "tagline": "Pendamping Muslim Minimalis & Cerdas"
+  },
+  "nav": {
+    "home": "Beranda",
+    "quran": "Al-Qur'an",
+    "prayer": "Jadwal Sholat",
+    "tracker": "Pelacak"
+  },
+  "home": {
+    "startReading": "Mulai Membaca",
+    "features": "Fitur Utama"
+  },
+  "prayer": {
+    "title": "Jadwal Sholat",
+    "description": "Jadwal sholat dengan countdown dan notifikasi visual",
+    "fajr": "Subuh",
+    "sunrise": "Terbit",
+    "dhuhr": "Dzuhur",
+    "asr": "Ashar",
+    "maghrib": "Maghrib",
+    "isha": "Isya",
+    "imsak": "Imsak",
+    "nextPrayer": "Sholat Berikutnya",
+    "timeUntil": "Waktu menuju",
+    "prayerCompleted": "Sholat selesai"
+  },
+  "quran": {
+    "title": "Smart Quran",
+    "description": "Baca Quran dengan AI assistant yang membantu memahami ayat",
+    "aiDescription": "Baca Quran dengan AI assistant yang membantu memahami ayat",
+    "search": "Cari ayat...",
+    "askAI": "Tanya AI tentang ayat ini",
+    "aiExplanation": "Wawasan AI",
+    "loading": "Memuat...",
+    "surah": "Surah",
+    "ayah": "Ayat",
+    "noResults": "Surah tidak ditemukan"
+  },
+  "tracker": {
+    "title": "Ramadan Tracker",
+    "description": "Lacak ibadah harian Anda dengan streak tracker",
+    "prayers": "Sholat Wajib",
+    "fajr": "Subuh",
+    "dhuhr": "Dzuhur",
+    "asr": "Ashar",
+    "maghrib": "Maghrib",
+    "isha": "Isya",
+    "tarawih": "Sholat Tarawih",
+    "tadarus": "Baca Qur'an",
+    "charity": "Sedekah",
+    "save": "Simpan Kemajuan",
+    "streak": "Streak Hari",
+    "completed": "Selesai"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "retry": "Coba lagi",
+    "darkMode": "Mode Gelap",
+    "lightMode": "Mode Terang",
+    "language": "Bahasa",
+    "back": "Kembali",
+    "noResults": "Tidak ada hasil"
+  }
+}
