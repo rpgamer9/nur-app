@@ -13,6 +13,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
   const router = useRouter();
   const { t, locale } = useTranslation();
   const [mounted, setMounted] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -31,6 +32,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
 
   const changeLanguage = (lang) => {
     router.push(router.pathname, router.pathname, { locale: lang });
+    setIsMenuOpen(false);
   };
 
   if (!mounted) return null;
@@ -40,6 +42,10 @@ export default function Navbar({ darkMode, setDarkMode }) {
     { href: "/quran", label: t("nav.quran") },
     { href: "/prayer", label: t("nav.prayer") },
     { href: "/tracker", label: t("nav.tracker") },
+    { href: "/qibla", label: t("nav.qibla") },
+    { href: "/zakat", label: t("nav.zakat") },
+    { href: "/tasbih", label: t("nav.tasbih") },
+    { href: "/mosque", label: t("nav.mosque") },
   ];
 
   return (
@@ -52,22 +58,53 @@ export default function Navbar({ darkMode, setDarkMode }) {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <motion.span
                   whileHover={{ scale: 1.05 }}
-                  className={`text-sm font-medium transition-colors ${
+                  className={`text-sm font-medium transition-colors flex items-center space-x-1 ${
                     router.pathname === item.href
                       ? "text-primary-600 dark:text-primary-400"
                       : "text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
                   }`}
                 >
-                  {item.label}
+                  <span>{item.emoji}</span>
+                  <span>{item.label}</span>
                 </motion.span>
               </Link>
             ))}
           </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 text-gray-600 dark:text-gray-300"
+          >
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {isMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
 
           <div className="flex items-center space-x-4">
             <button
@@ -75,8 +112,6 @@ export default function Navbar({ darkMode, setDarkMode }) {
               className="px-3 py-1 text-sm font-medium text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               {locale === "en" ? "ID" : "EN"}
-              {/* Jika locale = English, tampilkan ID (untuk switch ke Indonesia) */}
-              {/* Jika locale = Indonesia, tampilkan EN (untuk switch ke English) */}
             </button>
 
             <button
@@ -91,6 +126,34 @@ export default function Navbar({ darkMode, setDarkMode }) {
             </button>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="md:hidden py-4 border-t border-gray-200 dark:border-gray-700"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  <div
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`p-3 rounded-xl text-center ${
+                      router.pathname === item.href
+                        ? "bg-primary-600 text-white"
+                        : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
+                    }`}
+                  >
+                    <div className="text-2xl mb-1">{item.emoji}</div>
+                    <div className="text-xs">{item.label}</div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
     </nav>
   );

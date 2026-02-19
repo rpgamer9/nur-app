@@ -1,15 +1,17 @@
-import { motion } from 'framer-motion'
-import { useTranslation } from '../../hooks/useTranslation'
+import { motion } from "framer-motion";
+import { useTranslation } from "../../hooks/useTranslation";
 
 export default function SurahList({ surahs, onSelectSurah }) {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation();
 
   if (surahs.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500 dark:text-gray-400">{t('common.noResults')}</p>
+        <p className="text-gray-500 dark:text-gray-400">
+          {t("common.noResults")}
+        </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -26,10 +28,14 @@ export default function SurahList({ surahs, onSelectSurah }) {
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-gray-500 dark:text-gray-400">
-              {t('quran.surah')} {surah.number}
+              {t("quran.surah")} {surah.number}
             </span>
             <span className="text-xs px-2 py-1 bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 rounded-full">
-              {surah.revelationType}
+              {surah.revelationType === "Mecca"
+                ? "Makkah"
+                : surah.revelationType === "Medina"
+                  ? "Madinah"
+                  : surah.revelationType}
             </span>
           </div>
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
@@ -43,11 +49,11 @@ export default function SurahList({ surahs, onSelectSurah }) {
               {surah.name}
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              {surah.numberOfAyahs} Ayat
+              {surah.numberOfAyahs} {t("quran.ayahs")}
             </p>
           </div>
         </motion.div>
       ))}
     </div>
-  )
+  );
 }
